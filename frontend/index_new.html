@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug Safety & Interaction Analyzer - Professional Medical Analysis</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Drug Safety Analyzer</span>
+                </div>
+                <div class="nav-info">
+                    <span class="status-badge">AI-Powered Analysis</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <div class="hero-content">
+                <h1><i class="fas fa-shield-alt"></i> Drug Safety & Interaction Analyzer</h1>
+                <p class="hero-subtitle">Advanced AI-powered prescription analysis using medical NLP models for safer medication management</p>
+                <div class="hero-features">
+                    <span class="feature-badge"><i class="fas fa-brain"></i> NLP Analysis</span>
+                    <span class="feature-badge"><i class="fas fa-exclamation-triangle"></i> Interaction Detection</span>
+                    <span class="feature-badge"><i class="fas fa-file-medical"></i> PDF Reports</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Application -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Input Section -->
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-upload"></i> Upload & Analyze Prescription</h2>
+                        <p>Upload your prescription or enter details manually for comprehensive analysis</p>
+                    </div>
+
+                    <!-- File Upload Area -->
+                    <div class="upload-container">
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,.png,.pdf,.txt" style="display: none;">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h3>Drag & Drop or Click to Upload</h3>
+                                <p>Supports: JPG, PNG, PDF, TXT files</p>
+                                <div class="upload-formats">
+                                    <span class="format-tag">PDF</span>
+                                    <span class="format-tag">JPG</span>
+                                    <span class="format-tag">PNG</span>
+                                    <span class="format-tag">TXT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Input Alternative -->
+                    <div class="text-input-container">
+                        <h3><i class="fas fa-keyboard"></i> Or Enter Prescription Text</h3>
+                        <textarea id="prescriptionText" name="prescription_text" 
+                                  placeholder="Enter prescription details here...&#10;Example: Aspirin 81mg once daily, Lisinopril 10mg in the morning, Metformin 500mg twice daily with meals"
+                                  rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Patient Information Panel -->
+                <div class="patient-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-user-md"></i> Patient Information</h2>
+                        <p>Provide patient details for personalized analysis</p>
+                    </div>
+
+                    <div class="patient-form">
+                        <div class="form-row">
+                            <div class="form-group required">
+                                <label for="age"><i class="fas fa-birthday-cake"></i> Age *</label>
+                                <input type="number" id="age" name="age" required min="1" max="120" placeholder="Enter age">
+                            </div>
+                            <div class="form-group">
+                                <label for="weight"><i class="fas fa-weight"></i> Weight (kg)</label>
+                                <input type="number" id="weight" name="weight" step="0.1" placeholder="Optional">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="allergies"><i class="fas fa-exclamation-circle"></i> Known Allergies</label>
+                            <input type="text" id="allergies" name="allergies" placeholder="e.g., penicillin, sulfa drugs, latex">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="conditions"><i class="fas fa-notes-medical"></i> Medical Conditions</label>
+                            <input type="text" id="conditions" name="medical_conditions" placeholder="e.g., diabetes, hypertension, asthma">
+                        </div>
+
+                        <button type="button" id="analyzeBtn" class="analyze-btn">
+                            <i class="fas fa-microscope"></i>
+                            <span>Analyze Prescription</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-wrapper">
+                <div class="results-header">
+                    <h2><i class="fas fa-chart-line"></i> Analysis Results</h2>
+                    <div class="results-actions">
+                        <button id="downloadBtn" class="action-btn download-btn">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                        <button id="emailBtn" class="action-btn email-btn">
+                            <i class="fas fa-envelope"></i> Email Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Extracted Text -->
+                    <div class="result-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-file-alt"></i> Extracted Prescription</h3>
+                        </div>
+                        <div class="card-content" id="extractedText">
+                            <p class="placeholder">Prescription text will appear here after analysis...</p>
+                        </div>
+                    </div>
+
+                    <!-- Drug Information -->
+                    <div class="result-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-pills"></i> Identified Medications</h3>
+                        </div>
+                        <div class="card-content" id="drugsList">
+                            <p class="placeholder">Drug information will appear here after analysis...</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactions -->
+                    <div class="result-card full-width">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Drug Interactions & Safety</h3>
+                        </div>
+                        <div class="card-content" id="interactionsList">
+                            <p class="placeholder">Interaction analysis will appear here...</p>
+                        </div>
+                    </div>
+
+                    <!-- Dosage Recommendations -->
+                    <div class="result-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calculator"></i> Dosage Recommendations</h3>
+                        </div>
+                        <div class="card-content" id="dosageRecommendations">
+                            <p class="placeholder">Dosage recommendations will appear here...</p>
+                        </div>
+                    </div>
+
+                    <!-- Alternatives -->
+                    <div class="result-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exchange-alt"></i> Alternative Options</h3>
+                        </div>
+                        <div class="card-content" id="alternativesList">
+                            <p class="placeholder">Alternative medications will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Email Modal -->
+        <div id="emailModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-envelope"></i> Send Report via Email</h3>
+                    <button class="close-btn" id="cancelEmailBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="emailAddress"><i class="fas fa-at"></i> Email Address</label>
+                        <input type="email" id="emailAddress" placeholder="Enter recipient email address" required>
+                    </div>
+                    <p class="modal-note">
+                        <i class="fas fa-info-circle"></i>
+                        The complete analysis report will be sent as a PDF attachment.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button id="sendEmailBtn" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Report
+                    </button>
+                    <button id="cancelEmailBtn2" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="spinner">
+                    <div class="spinner-ring"></div>
+                </div>
+                <h3>Analyzing Prescription...</h3>
+                <p>Processing with AI medical models</p>
+                <div class="loading-steps">
+                    <div class="step active">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <span>Extracting text</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-brain"></i>
+                        <span>NLP analysis</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Safety check</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p><i class="fas fa-shield-alt"></i> Professional medical analysis powered by AI</p>
+                <p class="disclaimer">This tool is for informational purposes only. Always consult healthcare professionals.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

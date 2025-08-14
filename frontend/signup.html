@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Drug Safety & Interaction Analyzer</title>
+    <link rel="stylesheet" href="/static/styles_professional.css">
+    <link rel="stylesheet" href="/static/styles_auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="/static/images/logo.svg" alt="Drug Safety Logo" class="auth-logo">
+                <h1>Drug Safety & Interaction Analyzer</h1>
+            </div>
+            
+            <div class="auth-content">
+                <h2>Create an Account</h2>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" 
+                               required minlength="8"
+                               pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$" 
+                               title="Password must be at least 8 characters and include both letters and numbers">
+                        <small>Password must be at least 8 characters with letters and numbers</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password2">Confirm Password</label>
+                        <input type="password" id="password2" name="password2" required>
+                    </div>
+                    
+                    <div class="alert hidden" id="error-message"></div>
+                    
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="/login">Log In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const password2 = document.getElementById('password2').value;
+            const errorMessage = document.getElementById('error-message');
+            
+            errorMessage.classList.add('hidden');
+            
+            // Validate passwords match
+            if (password !== password2) {
+                errorMessage.textContent = 'Passwords do not match';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        name,
+                        email,
+                        password,
+                        role: 'user'
+                    }),
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Automatically log in the user after signup
+                    const loginResponse = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ email, password }),
+                    });
+                    
+                    if (loginResponse.ok) {
+                        window.location.href = '/dashboard';
+                    } else {
+                        window.location.href = '/login?signup=success';
+                    }
+                } else {
+                    errorMessage.textContent = data.detail || 'Signup failed. Please try again.';
+                    errorMessage.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorMessage.textContent = 'An error occurred. Please try again.';
+                errorMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+    <script src="/static/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step-by-Step Analysis | Drug Safety Analyzer</title>
+    <link rel="stylesheet" href="/static/styles_professional_enhanced.css">
+    <link rel="stylesheet" href="/static/styles_stepwise.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <img src="/static/images/logo.svg" alt="Drug Safety Logo">
+            <h1>Drug Safety & Interaction Analyzer</h1>
+        </div>
+        <div class="user-info">
+            <span id="user-name">Loading...</span>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="/analyze" class="active"><i class="fas fa-search"></i> <span>Analyze</span></a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> <span>History</span></a></li>
+                <li><a href="/profile"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h2><i class="fas fa-microscope"></i> Step-by-Step Prescription Analysis</h2>
+                    <p class="description">Follow the guided process to analyze your prescription thoroughly and safely.</p>
+                </div>
+                
+                <!-- Progress Stepper -->
+                <div class="stepper-container">
+                    <div class="stepper">
+                        <div class="step active" id="step1">
+                            <div class="step-icon">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <div class="step-label">Upload Prescription</div>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="step" id="step2">
+                            <div class="step-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="step-label">Patient Information</div>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="step" id="step3">
+                            <div class="step-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="step-label">AI Analysis</div>
+                        </div>
+                        <div class="step-connector"></div>
+                        <div class="step" id="step4">
+                            <div class="step-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="step-label">Review Results</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Multi-step Form Sections -->
+                <div class="step-sections">
+                    <!-- Step 1: Upload Prescription -->
+                    <div class="step-section active" id="step-1-content">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-upload"></i> Upload or Enter Prescription</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="upload-container">
+                                    <div class="upload-area" id="uploadArea">
+                                        <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,.png,.pdf,.txt" style="display: none;">
+                                        <div class="upload-content">
+                                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                            <h3>Drag & Drop or Click to Upload</h3>
+                                            <p>Supports: JPG, PNG, PDF, TXT files</p>
+                                            <div class="upload-formats">
+                                                <span class="format-tag">PDF</span>
+                                                <span class="format-tag">JPG</span>
+                                                <span class="format-tag">PNG</span>
+                                                <span class="format-tag">TXT</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="divider">
+                                    <span>OR</span>
+                                </div>
+                                
+                                <div class="text-input-container">
+                                    <h3><i class="fas fa-keyboard"></i> Enter Prescription Text</h3>
+                                    <textarea id="prescriptionText" class="form-control" 
+                                            placeholder="Enter prescription details here...&#10;Example: Aspirin 81mg once daily, Lisinopril 10mg in the morning, Metformin 500mg twice daily with meals"
+                                            rows="4"></textarea>
+                                </div>
+                                
+                                <div class="form-navigation">
+                                    <button id="nextToStep2" class="btn btn-primary">
+                                        Next: Patient Information <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Patient Information -->
+                    <div class="step-section" id="step-2-content">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-user-md"></i> Patient Information</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> Patient details are essential for accurate medication analysis and dosage recommendations.
+                                </div>
+                                
+                                <form id="patientForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="age" class="form-label required">Age</label>
+                                            <input type="number" id="age" name="age" class="form-control" min="0" max="120" required>
+                                            <div class="form-hint">Patient's age is essential for dosage verification</div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="weight" class="form-label">Weight (kg)</label>
+                                            <input type="number" id="weight" name="weight" class="form-control" min="0" max="300" step="0.1">
+                                            <div class="form-hint">Weight helps calculate appropriate dosages</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="allergies" class="form-label">Known Allergies</label>
+                                        <input type="text" id="allergies" name="allergies" class="form-control" placeholder="e.g., Penicillin, Sulfa drugs (separate with commas)">
+                                        <div class="form-hint">List all known drug or ingredient allergies</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="conditions" class="form-label">Medical Conditions</label>
+                                        <input type="text" id="conditions" name="conditions" class="form-control" placeholder="e.g., Diabetes, Hypertension (separate with commas)">
+                                        <div class="form-hint">Medical conditions may affect drug suitability</div>
+                                    </div>
+                                    
+                                    <div class="form-navigation">
+                                        <button type="button" id="backToStep1" class="btn btn-secondary">
+                                            <i class="fas fa-arrow-left"></i> Back
+                                        </button>
+                                        <button type="button" id="nextToStep3" class="btn btn-primary">
+                                            Next: Analysis <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Analysis Processing -->
+                    <div class="step-section" id="step-3-content">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3><i class="fas fa-brain"></i> AI Analysis</h3>
+                            </div>
+                            <div class="panel-body analysis-processing">
+                                <div class="processing-animation">
+                                    <div class="processing-icon">
+                                        <i class="fas fa-microscope"></i>
+                                    </div>
+                                    <div class="processing-spinner"></div>
+                                </div>
+                                
+                                <h3 class="processing-title">Analyzing Your Prescription</h3>
+                                <p class="processing-description">Our AI is processing your information and checking for potential drug interactions and safety concerns.</p>
+                                
+                                <div class="processing-steps">
+                                    <div class="processing-step completed" id="process-step1">
+                                        <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="step-content">
+                                            <h4>Text Extraction</h4>
+                                            <p>Processing prescription data</p>
+                                        </div>
+                                    </div>
+                                    <div class="processing-step active" id="process-step2">
+                                        <div class="step-icon"><i class="fas fa-spinner fa-spin"></i></div>
+                                        <div class="step-content">
+                                            <h4>Drug Identification</h4>
+                                            <p>Recognizing medications and dosages</p>
+                                        </div>
+                                    </div>
+                                    <div class="processing-step" id="process-step3">
+                                        <div class="step-icon"><i class="fas fa-circle"></i></div>
+                                        <div class="step-content">
+                                            <h4>Interaction Analysis</h4>
+                                            <p>Checking for potential drug interactions</p>
+                                        </div>
+                                    </div>
+                                    <div class="processing-step" id="process-step4">
+                                        <div class="step-icon"><i class="fas fa-circle"></i></div>
+                                        <div class="step-content">
+                                            <h4>Safety Verification</h4>
+                                            <p>Validating dosages and checking allergies</p>
+                                        </div>
+                                    </div>
+                                    <div class="processing-step" id="process-step5">
+                                        <div class="step-icon"><i class="fas fa-circle"></i></div>
+                                        <div class="step-content">
+                                            <h4>Report Generation</h4>
+                                            <p>Creating comprehensive analysis report</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-navigation hidden" id="analysis-navigation">
+                                    <button type="button" id="backToStep2" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> Back
+                                    </button>
+                                    <button type="button" id="viewResults" class="btn btn-primary">
+                                        View Results <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Results -->
+                    <div class="step-section" id="step-4-content">
+                        <div class="results-wrapper">
+                            <div class="results-header">
+                                <h2><i class="fas fa-clipboard-check"></i> Analysis Results</h2>
+                                <div class="action-buttons">
+                                    <button id="downloadBtn" class="btn btn-secondary">
+                                        <i class="fas fa-download"></i> Download Report
+                                    </button>
+                                    <button id="emailBtn" class="btn btn-secondary">
+                                        <i class="fas fa-envelope"></i> Email Report
+                                    </button>
+                                    <button id="startNewAnalysis" class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> New Analysis
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="results-summary">
+                                <div class="summary-card" id="summary-safety">
+                                    <div class="summary-icon"><i class="fas fa-shield-alt"></i></div>
+                                    <div class="summary-content">
+                                        <h3>Safety Score</h3>
+                                        <div class="summary-value" id="safety-score">Calculating...</div>
+                                        <p id="safety-message">Evaluating prescription safety...</p>
+                                    </div>
+                                </div>
+                                <div class="summary-card" id="summary-interactions">
+                                    <div class="summary-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div class="summary-content">
+                                        <h3>Interactions</h3>
+                                        <div class="summary-value" id="interaction-count">0</div>
+                                        <p>Potential drug interactions detected</p>
+                                    </div>
+                                </div>
+                                <div class="summary-card" id="summary-dosages">
+                                    <div class="summary-icon"><i class="fas fa-pills"></i></div>
+                                    <div class="summary-content">
+                                        <h3>Medications</h3>
+                                        <div class="summary-value" id="medication-count">0</div>
+                                        <p>Medications identified in prescription</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="extracted-content">
+                                <h3><i class="fas fa-file-medical"></i> Extracted Prescription</h3>
+                                <div id="extractedText" class="text-block"></div>
+                            </div>
+                            
+                            <div class="result-tabs">
+                                <div class="tab-header">
+                                    <button class="tab-btn active" data-tab="identified-drugs">
+                                        <i class="fas fa-pills"></i> Identified Drugs
+                                    </button>
+                                    <button class="tab-btn" data-tab="interactions">
+                                        <i class="fas fa-exclamation-triangle"></i> Interactions
+                                    </button>
+                                    <button class="tab-btn" data-tab="dosage">
+                                        <i class="fas fa-syringe"></i> Dosage Check
+                                    </button>
+                                    <button class="tab-btn" data-tab="alternatives">
+                                        <i class="fas fa-exchange-alt"></i> Alternatives
+                                    </button>
+                                </div>
+                                
+                                <div class="tab-content">
+                                    <div id="identified-drugs" class="tab-pane active">
+                                        <h3>Identified Medications</h3>
+                                        <div id="drugsList" class="drugs-list">
+                                            <!-- Drugs will be populated here -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="interactions" class="tab-pane">
+                                        <h3>Potential Drug Interactions</h3>
+                                        <div id="interactionsList" class="interactions-list">
+                                            <!-- Interactions will be populated here -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="dosage" class="tab-pane">
+                                        <h3>Dosage Recommendations</h3>
+                                        <div id="dosageRecommendations" class="dosage-list">
+                                            <!-- Dosage info will be populated here -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="alternatives" class="tab-pane">
+                                        <h3>Alternative Medications</h3>
+                                        <div id="alternativesList" class="alternatives-list">
+                                            <!-- Alternatives will be populated here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-envelope"></i> Email Analysis Report</h2>
+            <div class="form-group">
+                <label for="emailAddress" class="form-label">Email Address</label>
+                <input type="email" id="emailAddress" class="form-control" placeholder="Enter recipient email address">
+            </div>
+            <div class="modal-buttons">
+                <button id="sendEmailBtn" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send Report
+                </button>
+                <button id="cancelEmailBtn" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/analysis_stepwise.js"></script>
+    <script src="/static/enhanced-file-upload-v2.js"></script>
+</body>
+</html>

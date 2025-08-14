@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Drug Safety & Interaction Analyzer</title>
+    <link rel="stylesheet" href="/static/styles_professional_enhanced.css">
+    <link rel="stylesheet" href="/static/styles_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <img src="/static/images/logo.svg" alt="Drug Safety Logo">
+            <h1>Drug Safety & Interaction Analyzer</h1>
+        </div>
+        <div class="user-info">
+            <span id="user-name">Loading...</span>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <nav class="sidebar">
+            <ul>
+                <li class="active"><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> Prescription History</a></li>
+                <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <h2>Welcome to Your Dashboard</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-file-medical"></i>
+                    <div class="stat-content">
+                        <span id="prescription-count">0</span>
+                        <p>Prescriptions Analyzed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-pills"></i>
+                    <div class="stat-content">
+                        <span id="drug-count">0</span>
+                        <p>Drugs Checked</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="stat-content">
+                        <span id="interaction-count">0</span>
+                        <p>Interactions Found</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-cards">
+                <div class="action-card">
+                    <h3>Analyze New Prescription</h3>
+                    <p>Choose your preferred analysis method for comprehensive drug safety evaluation.</p>
+                    <div class="action-buttons">
+                        <a href="/analyze" class="btn btn-primary"><i class="fas fa-file-medical"></i> Professional Analysis</a>
+                        <a href="/analyze_stepwise" class="btn btn-secondary"><i class="fas fa-tasks"></i> Step-by-Step Analysis</a>
+                    </div>
+                </div>
+                <div class="action-card">
+                    <h3>View Recent Reports</h3>
+                    <p>Access your recently generated prescription safety reports.</p>
+                    <a href="/history" class="btn btn-secondary"><i class="fas fa-history"></i> View History</a>
+                </div>
+                <div class="action-card">
+                    <h3>Update Medical Profile</h3>
+                    <p>Keep your allergies and medical conditions up to date for better analysis.</p>
+                    <a href="/profile" class="btn btn-secondary"><i class="fas fa-user-md"></i> Update Profile</a>
+                </div>
+            </div>
+            
+            <div class="recent-activity">
+                <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                <div id="activity-list" class="activity-list">
+                    <p>Loading activity...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

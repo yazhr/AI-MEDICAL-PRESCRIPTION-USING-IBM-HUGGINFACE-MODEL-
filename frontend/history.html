@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription History | Drug Safety & Interaction Analyzer</title>
+    <link rel="stylesheet" href="/static/styles_professional.css">
+    <link rel="stylesheet" href="/static/styles_dashboard.css">
+    <link rel="stylesheet" href="/static/styles_professional_enhanced.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .prescription-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .prescription-table th, 
+        .prescription-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e3e6f0;
+        }
+        
+        .prescription-table th {
+            background-color: #f8f9fa;
+            color: #4e73df;
+            font-weight: 600;
+        }
+        
+        .prescription-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .prescription-table .status {
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .prescription-table .status.safe {
+            background-color: #e6fff5;
+            color: #1cc88a;
+        }
+        
+        .prescription-table .status.warning {
+            background-color: #fff9e6;
+            color: #f6c23e;
+        }
+        
+        .prescription-table .status.danger {
+            background-color: #ffe6e6;
+            color: #e74a3b;
+        }
+        
+        .prescription-table .action-buttons a {
+            margin-right: 10px;
+            color: #4e73df;
+            text-decoration: none;
+        }
+        
+        .prescription-table .action-buttons a:hover {
+            text-decoration: underline;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            padding-left: 40px;
+            border: 1px solid #d1d3e2;
+            border-radius: 4px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            color: #858796;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .filter-select {
+            padding: 10px;
+            border: 1px solid #d1d3e2;
+            border-radius: 4px;
+            background-color: white;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .pagination a {
+            color: #4e73df;
+            padding: 8px 16px;
+            text-decoration: none;
+            border: 1px solid #d1d3e2;
+            margin: 0 5px;
+            border-radius: 4px;
+        }
+        
+        .pagination a.active {
+            background-color: #4e73df;
+            color: white;
+            border-color: #4e73df;
+        }
+        
+        .pagination a:hover:not(.active) {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <img src="/static/images/logo.svg" alt="Drug Safety Logo">
+            <h1>Drug Safety & Interaction Analyzer</h1>
+        </div>
+        <div class="user-info">
+            <span id="user-name">Loading...</span>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li class="active"><a href="/history"><i class="fas fa-history"></i> Prescription History</a></li>
+                <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <h2><i class="fas fa-history"></i> Prescription History</h2>
+            <p>View and manage all your previous prescription analyses.</p>
+            
+            <div class="filters">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search prescriptions...">
+                </div>
+                <div class="filter-options">
+                    <select class="filter-select" id="status-filter">
+                        <option value="all">All Statuses</option>
+                        <option value="safe">Safe</option>
+                        <option value="warning">Warning</option>
+                        <option value="danger">Danger</option>
+                    </select>
+                    <select class="filter-select" id="date-filter">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <table class="prescription-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Prescription ID</th>
+                        <th>Medications</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="prescription-table-body">
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+            
+            <div class="pagination" id="pagination">
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">Next</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/history.js"></script>
+</body>
+</html>

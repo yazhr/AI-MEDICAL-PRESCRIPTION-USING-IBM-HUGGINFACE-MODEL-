@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Prescription | Drug Safety & Interaction Analyzer</title>
+    <link rel="stylesheet" href="/static/styles_professional_enhanced.css">
+    <link rel="stylesheet" href="/static/styles_upload_enhanced.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <img src="/static/images/logo.svg" alt="Drug Safety Logo">
+            <h1>Drug Safety & Interaction Analyzer</h1>
+        </div>
+        <div class="user-info">
+            <span id="user-name">Loading...</span>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="/analyze" class="active"><i class="fas fa-search"></i> <span>Analyze</span></a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> <span>History</span></a></li>
+                <li><a href="/profile"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <div class="content-wrapper">
+                <h2><i class="fas fa-microscope"></i> Prescription Analysis</h2>
+                <p class="description">Upload your prescription or enter details manually for comprehensive analysis. Our advanced AI will identify potential drug interactions and safety concerns.</p>
+                
+                <!-- Input Section -->
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-upload"></i> Upload & Analyze Prescription</h3>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <!-- File Upload Area -->
+                        <div class="upload-container">
+                            <div class="upload-area" id="uploadArea">
+                                <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,.png,.pdf,.txt" style="display: none;">
+                                <div class="upload-content">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <h3>Drag & Drop or Click to Upload</h3>
+                                    <p>Supports: JPG, PNG, PDF, TXT files</p>
+                                    <div class="upload-formats">
+                                        <span class="format-tag">PDF</span>
+                                        <span class="format-tag">JPG</span>
+                                        <span class="format-tag">PNG</span>
+                                        <span class="format-tag">TXT</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text Input Alternative -->
+                        <div class="text-input-container">
+                            <h3><i class="fas fa-keyboard"></i> Or Enter Prescription Text</h3>
+                            <textarea id="prescriptionText" class="form-control" 
+                                    placeholder="Enter prescription details here...&#10;Example: Aspirin 81mg once daily, Lisinopril 10mg in the morning, Metformin 500mg twice daily with meals"
+                                    rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Information Panel -->
+                <div class="patient-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-user-md"></i> Patient Information</h3>
+                    </div>
+                    
+                    <div class="panel-body">
+                        <form id="patientForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age" class="form-label required">Age</label>
+                                    <input type="number" id="age" name="age" class="form-control" min="0" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="weight" class="form-label">Weight (kg)</label>
+                                    <input type="number" id="weight" name="weight" class="form-control" min="0" max="300" step="0.1">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="allergies" class="form-label">Known Allergies</label>
+                                <input type="text" id="allergies" name="allergies" class="form-control" placeholder="e.g., Penicillin, Sulfa drugs">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="conditions" class="form-label">Medical Conditions</label>
+                                <input type="text" id="conditions" name="conditions" class="form-control" placeholder="e.g., Diabetes, Hypertension">
+                            </div>
+                            
+                            <div class="form-submit">
+                                <button id="analyzeBtn" type="button" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Analyze Prescription
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section (initially hidden) -->
+                <div id="resultsSection" class="results-section hidden">
+                    <div class="results-wrapper">
+                        <div class="results-header">
+                            <h2><i class="fas fa-clipboard-check"></i> Analysis Results</h2>
+                            <div class="action-buttons">
+                                <button id="downloadBtn" class="btn btn-secondary">
+                                    <i class="fas fa-download"></i> Download Report
+                                </button>
+                                <button id="emailBtn" class="btn btn-secondary">
+                                    <i class="fas fa-envelope"></i> Email Report
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="extracted-content">
+                            <h3><i class="fas fa-file-medical"></i> Extracted Prescription</h3>
+                            <div id="extractedText" class="text-block"></div>
+                        </div>
+                        
+                        <div class="result-tabs">
+                            <div class="tab-header">
+                                <button class="tab-btn active" data-tab="identified-drugs">
+                                    <i class="fas fa-pills"></i> Identified Drugs
+                                </button>
+                                <button class="tab-btn" data-tab="interactions">
+                                    <i class="fas fa-exclamation-triangle"></i> Interactions
+                                </button>
+                                <button class="tab-btn" data-tab="dosage">
+                                    <i class="fas fa-syringe"></i> Dosage Check
+                                </button>
+                                <button class="tab-btn" data-tab="alternatives">
+                                    <i class="fas fa-exchange-alt"></i> Alternatives
+                                </button>
+                            </div>
+                            
+                            <div class="tab-content">
+                                <div id="identified-drugs" class="tab-pane active">
+                                    <h3>Identified Medications</h3>
+                                    <div id="drugsList" class="drugs-list">
+                                        <!-- Drugs will be populated here -->
+                                    </div>
+                                </div>
+                                
+                                <div id="interactions" class="tab-pane">
+                                    <h3>Potential Drug Interactions</h3>
+                                    <div id="interactionsList" class="interactions-list">
+                                        <!-- Interactions will be populated here -->
+                                    </div>
+                                </div>
+                                
+                                <div id="dosage" class="tab-pane">
+                                    <h3>Dosage Recommendations</h3>
+                                    <div id="dosageRecommendations" class="dosage-list">
+                                        <!-- Dosage info will be populated here -->
+                                    </div>
+                                </div>
+                                
+                                <div id="alternatives" class="tab-pane">
+                                    <h3>Alternative Medications</h3>
+                                    <div id="alternativesList" class="alternatives-list">
+                                        <!-- Alternatives will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-envelope"></i> Email Analysis Report</h2>
+            <div class="form-group">
+                <label for="emailAddress" class="form-label">Email Address</label>
+                <input type="email" id="emailAddress" class="form-control" placeholder="Enter recipient email address">
+            </div>
+            <div class="modal-buttons">
+                <button id="sendEmailBtn" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send Report
+                </button>
+                <button id="cancelEmailBtn" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay - This is initially not in the DOM, will be added dynamically when needed -->
+    <script>
+        // Instead of having the overlay in the HTML, we'll create it dynamically only when needed
+        function createAnalysisOverlay() {
+            // Create overlay element if it doesn't exist already
+            if (document.getElementById('loadingOverlay')) return;
+            
+            const overlay = document.createElement('div');
+            overlay.id = 'loadingOverlay';
+            overlay.className = 'loading-overlay';
+            
+            overlay.innerHTML = `
+                <div class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <h3>Analyzing Prescription</h3>
+                    <p>Our AI is processing your prescription and checking for potential drug interactions.</p>
+                    
+                    <div class="progress-steps">
+                        <div class="step" id="step1">
+                            <div class="step-icon">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-title">Uploading File</div>
+                                <div class="step-desc">Transmitting your prescription to our secure server</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step" id="step2">
+                            <div class="step-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-title">OCR Processing</div>
+                                <div class="step-desc">Reading and extracting text from your prescription</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step" id="step3">
+                            <div class="step-icon">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-title">Identifying Medications</div>
+                                <div class="step-desc">Using AI to identify medications in your prescription</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step" id="step4">
+                            <div class="step-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-title">Checking Interactions</div>
+                                <div class="step-desc">Analyzing potential drug interactions and safety concerns</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step" id="step5">
+                            <div class="step-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-title">Generating Report</div>
+                                <div class="step-desc">Creating your comprehensive medication analysis report</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+        }
+        
+        // Global function to show analysis overlay
+        window.showAnalysisOverlay = function() {
+            createAnalysisOverlay();
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                // Reset steps
+                const steps = overlay.querySelectorAll('.step');
+                steps.forEach(step => step.classList.remove('active'));
+                
+                // Show overlay
+                overlay.classList.remove('hidden');
+                
+                // Activate first step
+                const step1 = overlay.querySelector('#step1');
+                if (step1) step1.classList.add('active');
+                
+                // Progress through steps
+                setTimeout(() => {
+                    const step2 = overlay.querySelector('#step2');
+                    if (step2) step2.classList.add('active');
+                }, 1200);
+                
+                setTimeout(() => {
+                    const step3 = overlay.querySelector('#step3');
+                    if (step3) step3.classList.add('active');
+                }, 2500);
+                
+                setTimeout(() => {
+                    const step4 = overlay.querySelector('#step4');
+                    if (step4) step4.classList.add('active');
+                }, 3800);
+                
+                setTimeout(() => {
+                    const step5 = overlay.querySelector('#step5');
+                    if (step5) step5.classList.add('active');
+                }, 5000);
+            }
+        };
+        
+        // Global function to hide analysis overlay
+        window.hideAnalysisOverlay = function() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                // Optionally remove from DOM
+                // setTimeout(() => overlay.remove(), 300);
+            }
+        };
+    </script>
+
+    <!-- Fix loading overlay issue when navigating from dashboard -->
+    <script>
+        // Immediately hide loading overlay when navigating from dashboard
+        window.addEventListener('DOMContentLoaded', function() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay) {
+                // Always hide on initial page load
+                loadingOverlay.classList.add('hidden');
+                console.log('Loading overlay hidden on initial page load');
+            }
+        });
+    </script>
+    
+    <script src="/static/analysis.js"></script>
+    <script src="/static/enhanced-file-upload-v2.js"></script>
+    <script src="/static/professional_login.js"></script>
+    <script src="/static/professional_styles.js"></script>
+    <script>
+        // Debug logging
+        console.log('Scripts loaded successfully');
+        
+        // Add custom alert for better user experience
+        window.customAlert = function(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `custom-alert ${type}`;
+            alertDiv.innerHTML = `
+                <div class="alert-icon">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+                </div>
+                <div class="alert-message">${message}</div>
+                <button class="alert-close"><i class="fas fa-times"></i></button>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            // Animate in
+            setTimeout(() => alertDiv.classList.add('show'), 10);
+            
+            // Auto dismiss
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 5000);
+            
+            // Manual close
+            alertDiv.querySelector('.alert-close').addEventListener('click', () => {
+                alertDiv.classList.remove('show');
+                setTimeout(() => alertDiv.remove(), 300);
+            });
+        };
+        
+        // Handle any potential errors with script loading
+        window.addEventListener('error', function(e) {
+            console.error('Script error:', e.message, 'in', e.filename, 'line', e.lineno);
+            customAlert('Error loading scripts. Please refresh the page.', 'error');
+        });
+    </script>
+    <style>
+        /* Custom alert styles */
+        .custom-alert {
+            position: fixed;
+            top: -100px;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            z-index: 9999;
+            max-width: 400px;
+            transition: top 0.3s ease;
+        }
+        
+        .custom-alert.show {
+            top: 20px;
+        }
+        
+        .custom-alert.success {
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .custom-alert.error {
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .alert-icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+        
+        .custom-alert.success .alert-icon {
+            color: var(--success-color);
+        }
+        
+        .custom-alert.error .alert-icon {
+            color: var(--danger-color);
+        }
+        
+        .alert-message {
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        .alert-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--neutral-400);
+            padding: 4px;
+            margin-left: 12px;
+        }
+        
+        .alert-close:hover {
+            color: var(--neutral-700);
+        }
+    </style>
+    <script>
+        // JavaScript to handle tab switching
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons and panes
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding pane
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Upload area functionality
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('drag-over');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    // Show file name or trigger upload here
+                }
+            });
+        });
+    </script>
+</body>
+</html>

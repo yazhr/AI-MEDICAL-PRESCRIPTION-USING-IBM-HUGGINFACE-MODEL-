@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | Drug Safety & Interaction Analyzer</title>
+    <link rel="stylesheet" href="/static/styles_professional.css">
+    <link rel="stylesheet" href="/static/styles_dashboard.css">
+    <link rel="stylesheet" href="/static/styles_profile.css">
+    <link rel="stylesheet" href="/static/profile-placeholder.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .profile-container {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .profile-sidebar {
+            flex: 0 0 250px;
+        }
+        
+        .profile-main {
+            flex: 1;
+        }
+        
+        .profile-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .profile-image {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-image img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f8f9fa;
+        }
+        
+        .profile-info h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 1.25rem;
+            color: #4e73df;
+        }
+        
+        .profile-info p {
+            color: #858796;
+            margin-top: 0;
+        }
+        
+        .profile-stats {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e3e6f0;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+        
+        .stat-item span:first-child {
+            color: #5a5c69;
+        }
+        
+        .stat-item span:last-child {
+            font-weight: 600;
+            color: #4e73df;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            color: #4e73df;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e3e6f0;
+        }
+        
+        .form-row {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #5a5c69;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d3e2;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e6efff;
+            color: #4e73df;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .chip span {
+            margin-right: 5px;
+        }
+        
+        .chip button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4e73df;
+            font-size: 0.8rem;
+        }
+        
+        .add-chip-input {
+            display: flex;
+            margin-top: 10px;
+        }
+        
+        .add-chip-input input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #d1d3e2;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .add-chip-input button {
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-save {
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-cancel {
+            background-color: #f8f9fa;
+            color: #5a5c69;
+            border: 1px solid #d1d3e2;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 992px) {
+            .profile-container {
+                flex-direction: column;
+            }
+            
+            .profile-sidebar {
+                flex: auto;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <img src="/static/images/logo.svg" alt="Drug Safety Logo">
+            <h1>Drug Safety & Interaction Analyzer</h1>
+        </div>
+        <div class="user-info">
+            <span id="user-name">Loading...</span>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> Prescription History</a></li>
+                <li class="active"><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <h2><i class="fas fa-user-md"></i> User Profile</h2>
+            <p>Manage your personal information and medical details.</p>
+            
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzRlNzNkZiI+PHBhdGggZD0iTTEyIDEyYzIuMjEgMCA0LTEuNzkgNC00cy0xLjc5LTQtNC00LTQgMS43OS00IDQgMS43OSA0IDQgNHptMCAyYy0yLjY3IDAtOCAxLjM0LTggNHYyaDE2di0yYzAtMi42Ni01LjMzLTQtOC00eiIvPjwvc3ZnPg==" alt="Profile Image" id="profile-img">
+                            <div class="change-image" id="change-profile-image">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <input type="file" id="profile-image-upload" accept="image/*" style="display: none;">
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profile-name">John Smith</h3>
+                            <p id="profile-email">john.smith@example.com</p>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span>Member Since</span>
+                                <span id="member-since">June 2025</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Prescriptions</span>
+                                <span id="prescription-count">12</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Reports Generated</span>
+                                <span id="report-count">8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-main">
+                    <div class="profile-card">
+                        <form id="profile-form">
+                            <div class="form-section">
+                                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="first-name">First Name</label>
+                                        <input type="text" id="first-name" name="firstName" value="John">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="last-name">Last Name</label>
+                                        <input type="text" id="last-name" name="lastName" value="Smith">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" name="email" value="john.smith@example.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" name="phone" value="(555) 123-4567">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="dob">Date of Birth</label>
+                                        <input type="date" id="dob" name="dob" value="1985-06-15">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="gender">Gender</label>
+                                        <select id="gender" name="gender">
+                                            <option value="male" selected>Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                            <option value="prefer-not-to-say">Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3><i class="fas fa-heartbeat"></i> Medical Information</h3>
+                                <div class="form-group">
+                                    <label for="allergies">Known Allergies</label>
+                                    <div class="chip-container" id="allergies-container">
+                                        <div class="chip">
+                                            <span>Penicillin</span>
+                                            <button type="button">&times;</button>
+                                        </div>
+                                        <div class="chip">
+                                            <span>Sulfa Drugs</span>
+                                            <button type="button">&times;</button>
+                                        </div>
+                                        <div class="chip">
+                                            <span>Shellfish</span>
+                                            <button type="button">&times;</button>
+                                        </div>
+                                    </div>
+                                    <div class="add-chip-input">
+                                        <input type="text" id="allergy-input" placeholder="Add an allergy...">
+                                        <button type="button" id="add-allergy-btn">Add</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="conditions">Medical Conditions</label>
+                                    <div class="chip-container" id="conditions-container">
+                                        <div class="chip">
+                                            <span>Hypertension</span>
+                                            <button type="button">&times;</button>
+                                        </div>
+                                        <div class="chip">
+                                            <span>Type 2 Diabetes</span>
+                                            <button type="button">&times;</button>
+                                        </div>
+                                    </div>
+                                    <div class="add-chip-input">
+                                        <input type="text" id="condition-input" placeholder="Add a medical condition...">
+                                        <button type="button" id="add-condition-btn">Add</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="notes">Additional Medical Notes</label>
+                                    <textarea id="notes" name="notes">No significant medical history. Regular check-ups show good health indicators.</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3><i class="fas fa-lock"></i> Account Security</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="current-password">Current Password</label>
+                                        <input type="password" id="current-password" name="currentPassword">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="new-password">New Password</label>
+                                        <input type="password" id="new-password" name="newPassword">
+                                        <div class="password-strength">
+                                            <div class="password-strength-bar" id="password-strength-bar"></div>
+                                        </div>
+                                        <div class="password-strength-text" id="password-strength-text"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirm-password">Confirm New Password</label>
+                                        <input type="password" id="confirm-password" name="confirmPassword">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="btn-container">
+                                <button type="button" class="btn-cancel">Cancel</button>
+                                <button type="submit" class="btn-save">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/profile.js"></script>
+</body>
+</html>

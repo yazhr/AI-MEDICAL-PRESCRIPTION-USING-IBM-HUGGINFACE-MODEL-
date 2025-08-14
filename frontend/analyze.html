@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Prescription | Drug Safety & Interaction Analyzer</title>
+    <link rel="stylesheet" href="/static/styles_professional.css">
+    <link rel="stylesheet" href="/static/styles_analysis.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <img src="/static/images/logo.svg" alt="Drug Safety Logo">
+            <h1>Drug Safety & Interaction Analyzer</h1>
+        </div>
+        <div class="user-info">
+            <span id="user-name">Loading...</span>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> Prescription History</a></li>
+                <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </nav>
+        
+        <main class="main-content">
+            <div class="content-wrapper">
+                <h2>Prescription Analysis</h2>
+                <p class="description">Upload your prescription or enter details manually for comprehensive analysis</p>
+                
+                <!-- Input Section -->
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-upload"></i> Upload & Analyze Prescription</h3>
+                    </div>
+
+                    <!-- File Upload Area -->
+                    <div class="upload-container">
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,.png,.pdf,.txt" style="display: none;">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h3>Drag & Drop or Click to Upload</h3>
+                                <p>Supports: JPG, PNG, PDF, TXT files</p>
+                                <div class="upload-formats">
+                                    <span class="format-tag">PDF</span>
+                                    <span class="format-tag">JPG</span>
+                                    <span class="format-tag">PNG</span>
+                                    <span class="format-tag">TXT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Input Alternative -->
+                    <div class="text-input-container">
+                        <h3><i class="fas fa-keyboard"></i> Or Enter Prescription Text</h3>
+                        <textarea id="prescriptionText" name="prescription_text" 
+                                  placeholder="Enter prescription details here...&#10;Example: Aspirin 81mg once daily, Lisinopril 10mg in the morning, Metformin 500mg twice daily with meals"
+                                  rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Patient Information Panel -->
+                <div class="patient-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-user-md"></i> Patient Information</h3>
+                    </div>
+                    <div class="patient-info-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age <span class="required">*</span></label>
+                                <input type="number" id="age" name="age" min="0" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" name="weight" min="0" max="300" step="0.1">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="allergies">Known Allergies</label>
+                            <input type="text" id="allergies" name="allergies" placeholder="e.g., Penicillin, Sulfa drugs">
+                        </div>
+                        <div class="form-group">
+                            <label for="conditions">Medical Conditions</label>
+                            <input type="text" id="conditions" name="conditions" placeholder="e.g., Diabetes, Hypertension">
+                        </div>
+                        <div class="form-submit">
+                            <button id="analyzeBtn" class="btn btn-primary"><i class="fas fa-search"></i> Analyze Prescription</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section (initially hidden) -->
+                <div id="resultsSection" class="results-section hidden">
+                    <div class="results-wrapper">
+                        <div class="results-header">
+                            <h2><i class="fas fa-clipboard-check"></i> Analysis Results</h2>
+                            <div class="action-buttons">
+                                <button id="downloadBtn" class="btn btn-secondary"><i class="fas fa-download"></i> Download Report</button>
+                                <button id="emailBtn" class="btn btn-secondary"><i class="fas fa-envelope"></i> Email Report</button>
+                            </div>
+                        </div>
+                        
+                        <div class="extracted-content">
+                            <div id="extractedText" class="text-block"></div>
+                        </div>
+                        
+                        <div class="result-tabs">
+                            <div class="tab-header">
+                                <button class="tab-btn active" data-tab="identified-drugs">Identified Drugs</button>
+                                <button class="tab-btn" data-tab="interactions">Interactions</button>
+                                <button class="tab-btn" data-tab="dosage">Dosage Check</button>
+                                <button class="tab-btn" data-tab="alternatives">Alternatives</button>
+                            </div>
+                            
+                            <div class="tab-content">
+                                <div id="identified-drugs" class="tab-pane active">
+                                    <h3>Identified Medications</h3>
+                                    <div id="drugsList" class="drugs-list"></div>
+                                </div>
+                                
+                                <div id="interactions" class="tab-pane">
+                                    <h3>Potential Drug Interactions</h3>
+                                    <div id="interactionsList" class="interactions-list"></div>
+                                </div>
+                                
+                                <div id="dosage" class="tab-pane">
+                                    <h3>Dosage Recommendations</h3>
+                                    <div id="dosageRecommendations" class="dosage-list"></div>
+                                </div>
+                                
+                                <div id="alternatives" class="tab-pane">
+                                    <h3>Alternative Medications</h3>
+                                    <div id="alternativesList" class="alternatives-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Email Analysis Report</h2>
+            <div class="form-group">
+                <label for="emailAddress">Email Address</label>
+                <input type="email" id="emailAddress" placeholder="Enter recipient email address">
+            </div>
+            <div class="modal-buttons">
+                <button id="sendEmailBtn" class="btn btn-primary">Send Report</button>
+                <button id="cancelEmailBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/analysis.js"></script>
+    <script src="/static/enhanced-file-upload-v2.js"></script>
+    <script src="/static/professional_ui.js"></script>
+</body>
+</html>
